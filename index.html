@@ -6,12 +6,32 @@
     <title>Document</title>
 </head>
 <body>
-    <header>
-        <p1>Dog API fetch test</p1>
-    </header>
-    <main>
-        <ul id="dog-list"></ul>
-    </main>
+    <h1>Dog Breed Explorer</h1>
+    <div class="container">
+        <div>
+            <h2>Breeds (Click one!)</h2>
+             <select id="breed-select">
+                <option value=""> --choose a breed--</option>
+             </select>
+
+             <div class="card" id="details-container">
+                <p>Choose a breed to see details here.</p>
+            </div>
+        </div>
+
+        <div>
+                <h2>Groups</h2>
+                <ul id="group-container">
+                    
+                </ul>
+        </div>
+
+
+        <div>
+            <h2>Random Fact</h2>
+            <p id="fact-container">Loading fact...</p>
+        </div>
+    </div>
 
     <script src="index.js"></script>
 </body>
