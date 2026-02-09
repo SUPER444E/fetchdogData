@@ -7,6 +7,7 @@ const ID = 0;
 async function fetchDogData(fetch_url) {
     try {
         const response = await fetch(fetch_url)
+        if (!response.ok) throw new Error("failed to fetch details")
         console.log(response)
         
         //json parsing 
@@ -19,27 +20,25 @@ async function fetchDogData(fetch_url) {
         //     listElement.appendChild(li);
         // });
 
-        
-
-
     } catch (error) {
-        console.log('error :',error);
+        console.error('error :',error);
 
     }
 
 }
 
-async function fetchDogInfo(fetch_url, id) {
+async function fetchDogInfo(uuid) {
     try {
-        const response = await fetch(fetch_url)
-        const json_body = await response.json();
+        const response = await fetch(`${dog_api_URL}/${uuid}`);
+        if (!response.ok) throw new Error("failed to fetch details")
 
-        const breed = json_body.data[id];
-        console.log(breed);
+        const json_body = await response.json();
+        const breed = json_body.data.attributes;
+        console.log("Detailed info: ",breed);
 
 
     } catch (error) {
-        console.log('error : ',error);
+        console.error('error : ',error);
     }
 }
 
@@ -49,19 +48,21 @@ async function fetchDogFactAndGroups () {
         const groups = 'https://dogapi.dog/api/v2/groups'
 
         const response = await fetch(facts);
+        if (!response.ok) throw new Error("failed to fetch facts")
         const fact_list = await response.json();
         console.log(fact_list);
 
         const response2 = await fetch(groups);
+        if (!response2.ok) throw new Error("failed to fetch groups")
         const group_data = await response2.json();
         console.log(group_data);
 
     } catch (error) {
-        console.log('error :', error);
+        console.error('error :', error);
     }
 }
 
 
 fetchDogData(dog_api_URL);
-fetchDogInfo(dog_api_URL,0);
+fetchDogInfo(0);
 fetchDogFactAndGroups();
